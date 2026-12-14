@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faro Algo Systems · Automatización y datos para trading</title>
+<meta name="claude:search" content="Sitio de Faro Algo Systems, desarrollador independiente de automatización para trading: indicadores en Pine Script, bots de cTrader, alertas de TradingView al broker y conciliaciones en planillas. Estilo de informe de estudio: papel claro, tipografía serif y un acento verde petróleo. Incluye servicios, tres casos, forma de trabajo y contacto.">
+<meta name="description" content="Desarrollo a medida en Pine Script (TradingView), bots de cTrader en C#, alertas de TradingView al broker y conciliaciones en Excel o Google Sheets. Trabajo por escrito, en español e inglés.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FCFBF8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Faro Algo Systems · Automatización y datos para trading">
+<meta property="og:description" content="Desarrollo a medida en Pine Script (TradingView), bots de cTrader en C#, alertas de TradingView al broker y conciliaciones en Excel o Google Sheets. Trabajo por escrito, en español e inglés.">
+<link rel="alternate" hreflang="en" href="en/index.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20fill%3D%22%23FCFBF8%22/%3E%3Cpath%20d%3D%22M20.5%2017.5%206%2014M20.5%2017.5%206%2021M27.5%2017.5%2042%2014M27.5%2017.5%2042%2021%22%20stroke%3D%22%231E5C57%22%20stroke-width%3D%221.1%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M24%207v2.6M19.6%2014%2024%209.6%2028.4%2014M20.6%2014h6.8v7h-6.8zM24%2014v7M18.4%2021h11.2M20%2021%2018%2041M28%2021l2%2020M19.3%2028h9.4M18.65%2034.5h10.7M22.5%2041v-3.2a1.5%201.5%200%200%201%203%200V41M12%2041h24M14%2044.6c2.2-1%204-1%206%200s3.8%201%206%200%204-1%206%200%202.4.6%202.8.4%22%20stroke%3D%22%231D1C19%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--mesa:#efede6;--papel:#fcfbf8;--tinta:#1d1c19;--gris:#6d685d;--filete:#ddd8cc;--fino:#ebe7dd;--pet:#1e5c57}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--mesa);color:var(--tinta);font:16.5px/1.6 "IBM Plex Sans",Arial,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.hoja{display:block;max-width:880px;margin:0 auto;background:var(--papel);min-height:100vh;padding:26px clamp(20px,6vw,72px) 0}
+@media(min-width:900px){.hoja{margin:32px auto;min-height:0;box-shadow:0 1px 3px rgb(0 0 0/.06),0 14px 44px rgb(0 0 0/.07)}}
+h1,h2,h3{font-family:Newsreader,Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.012em;margin:0}
+p{margin:0}
+a{color:inherit;text-decoration-color:var(--filete);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--tinta)}
+:focus-visible{outline:2px solid var(--pet);outline-offset:3px}
+.num{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;text-align:end}
+
+.membrete{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .ico{width:46px;height:46px;flex:none}
+.logo b{display:block;font:600 21px/1.1 Newsreader,Georgia,serif;letter-spacing:-.01em}
+.logo small{display:block;font-size:13px;color:var(--gris);margin-top:2px}
+.dato{display:flex;flex-direction:column;align-items:flex-end;font-size:13px;color:var(--gris);line-height:1.5;text-align:end}
+.dato a{color:var(--tinta);padding:6px 0}
+@media(max-width:480px){.dato span{display:none}.logo .ico{width:40px;height:40px}.logo b{font-size:19px}}
+.doble{border:0;border-top:1px solid var(--tinta);border-bottom:1px solid var(--tinta);height:4px;margin:18px 0 34px}
+
+.antetitulo{font-size:13.5px;color:var(--gris)}
+h1{font-size:clamp(34px,8.6vw,50px);line-height:1.04;margin:8px 0 12px;max-width:16ch}
+.meta{font-size:15px;color:var(--gris)}
+.intro{margin-top:18px;max-width:58ch;font-size:17px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--tinta);color:var(--papel);text-decoration:none;font-weight:500;font-size:15.5px;border:1px solid var(--tinta)}
+.btn:hover{background:#000}
+.btn.alt{background:transparent;color:var(--tinta)}
+.btn.alt:hover{background:var(--fino)}
+
+figure{margin:0}
+.libro-fig{margin-top:44px;padding-top:14px;border-top:1px solid var(--tinta)}
+.libro-fig figcaption{font-size:13px;color:var(--gris);margin-bottom:6px}
+table.libro{width:100%;border-collapse:collapse;font-size:15px}
+.libro th{font-weight:400;font-size:12.5px;color:var(--gris);text-align:start;padding:8px 12px 6px 0;border-bottom:1px solid var(--filete)}
+.libro td{padding:11px 12px 11px 0;border-bottom:1px solid var(--fino);vertical-align:baseline}
+.libro td:last-child,.libro th:last-child{padding-inline-end:0}
+.libro .end{text-align:end}
+.libro .t{text-align:start;color:var(--gris);font-size:14px;width:5.6em}
+.libro .sub{display:block;font-size:13px;color:var(--gris);margin-top:1px}
+.libro tr.tot td{border-top:1px solid var(--tinta);border-bottom:3px double var(--tinta);padding:14px 0 12px;font-family:Newsreader,Georgia,serif;font-size:20px}
+.libro tr.tot .num{font-size:26px;font-weight:600;color:var(--pet)}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-variant-caps:all-small-caps;letter-spacing:.04em;font-weight:500;white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pet);flex:none}
+
+section{margin-top:64px;scroll-margin-top:16px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--tinta);padding-bottom:9px;margin-bottom:6px}
+h2{font-size:clamp(24px,5vw,28px);line-height:1.15}
+.sec small{font-size:13px;color:var(--gris);text-align:end}
+
+.serv{list-style:none;margin:0;padding:0}
+.serv li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;padding:20px 0 18px;border-bottom:1px solid var(--fino)}
+.serv h3{font-size:20.5px;line-height:1.2}
+.serv p{grid-column:1;margin-top:6px;color:var(--tinta);max-width:56ch}
+.serv .tag{grid-column:2;grid-row:1;font-size:13px;color:var(--gris);white-space:nowrap;padding-top:4px}
+@media(max-width:560px){.serv li{grid-template-columns:minmax(0,1fr)}.serv .tag{grid-column:1;grid-row:auto;padding-top:8px}}
+
+.case{padding:28px 0 30px;border-bottom:1px solid var(--fino)}
+.case:last-child{border-bottom:0}
+.ck{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:13px;color:var(--gris)}
+.ck span:first-child{color:var(--tinta);font-weight:500}
+.case h3{font-size:clamp(23px,5.2vw,28px);line-height:1.12;margin:6px 0 18px;max-width:22ch}
+.case figure{margin:0 0 20px}
+.case svg{display:block;width:100%;height:auto;font-family:"IBM Plex Sans",Arial,sans-serif}
+.case>p{max-width:60ch}
+.lista{margin:12px 0 0;padding-inline-start:1.15em}
+.lista li{margin:7px 0;padding-inline-start:4px}
+.lista li::marker{color:var(--gris)}
+.res{margin-top:16px;padding-top:12px;border-top:1px solid var(--filete)}
+.res b{font-weight:600;color:var(--pet)}
+.nota{font-size:13px;color:var(--gris);margin-top:10px;max-width:68ch}
+
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative}
+.chain div{position:relative;border:1px solid var(--tinta);padding:14px 14px 12px;background:var(--papel)}
+.chain div.last{border-color:var(--pet);box-shadow:inset 0 0 0 1px var(--pet)}
+.chain b{display:block;font:500 19px/1.2 Newsreader,Georgia,serif}
+.chain span{display:block;font-size:13px;color:var(--gris);margin-top:4px}
+.chain div:not(:last-child)::after{content:"";position:absolute;top:50%;right:-17px;width:12px;border-top:1px solid var(--tinta)}
+.chain div:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 4px);right:-17px;width:7px;height:7px;border-top:1px solid var(--tinta);border-right:1px solid var(--tinta);transform:rotate(45deg)}
+@media(max-width:620px){.chain{grid-template-columns:minmax(0,1fr);gap:18px}
+.chain div:not(:last-child)::after{top:auto;bottom:-15px;right:auto;left:22px;width:0;height:12px;border-top:0;border-left:1px solid var(--tinta)}
+.chain div:not(:last-child)::before{top:auto;bottom:-15px;right:auto;left:19px;transform:rotate(135deg)}}
+
+.pasos{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.pasos li{counter-increment:p;padding:18px 0 16px;border-bottom:1px solid var(--fino);display:grid;grid-template-columns:2.2em minmax(0,1fr);column-gap:4px}
+.pasos li::before{content:counter(p);grid-row:span 2;font:500 26px/1 Newsreader,Georgia,serif;color:var(--gris);padding-top:2px}
+.pasos h3{font-size:19.5px;line-height:1.2}
+.pasos p{margin-top:4px;font-size:15.5px}
+@media(max-width:620px){.pasos{grid-template-columns:minmax(0,1fr)}}
+.nota-larga{margin-top:18px;font-size:15px;color:var(--gris);max-width:64ch}
+
+.faq details{border-bottom:1px solid var(--fino)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 28px 14px 0;position:relative;font:500 19px/1.3 Newsreader,Georgia,serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:4px;top:23px;width:8px;height:8px;border-right:1px solid var(--tinta);border-bottom:1px solid var(--tinta);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);top:27px}
+.faq details p{padding:0 0 16px;max-width:62ch}
+
+.who{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:start;margin-top:20px}
+.who img{width:150px;height:150px;object-fit:cover;filter:grayscale(1) contrast(1.02);display:block}
+.who p{max-width:58ch}
+@media(max-width:520px){.who{grid-template-columns:96px minmax(0,1fr);gap:16px}.who img{width:96px;height:96px}}
+
+.contacto{margin-top:18px}
+.contacto td:first-child{color:var(--gris);font-size:14px}
+.contacto a{overflow-wrap:anywhere}
+
+footer{margin-top:72px;border-top:1px solid var(--tinta);padding:16px 0 40px;font-size:13px;color:var(--gris)}
+footer p+p{margin-top:6px}
+footer b{color:var(--tinta);font-weight:500}
+@media print{body{background:#fff}.hoja{box-shadow:none;margin:0;max-width:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Faro Algo Systems", "description": "Desarrollo a medida en Pine Script (TradingView), bots de cTrader en C#, alertas de TradingView al broker y conciliaciones en Excel o Google Sheets. Trabajo por escrito, en español e inglés.", "email": "faroalgosystem@gmail.com", "areaServed": "Worldwide", "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR"}, "sameAs": ["https://www.upwork.com/freelancers/~01bbe5dde77beb7c57"], "knowsLanguage": ["es", "en"]}</script>
+</head>
+<body>
+<main class="hoja">
+<header class="membrete">
+  <a class="logo" href="index.html" aria-label="Faro Algo Systems"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M20.5 17.5 6 14M20.5 17.5 6 21M27.5 17.5 42 14M27.5 17.5 42 21" stroke="#1E5C57" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M24 7v2.6M19.6 14 24 9.6 28.4 14M20.6 14h6.8v7h-6.8zM24 14v7M18.4 21h11.2M20 21 18 41M28 21l2 20M19.3 28h9.4M18.65 34.5h10.7M22.5 41v-3.2a1.5 1.5 0 0 1 3 0V41M12 41h24M14 44.6c2.2-1 4-1 6 0s3.8 1 6 0 4-1 6 0 2.4.6 2.8.4" stroke="#1D1C19" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Faro Algo Systems</b><small>Automatización y datos</small></span></a>
+  <div class="dato"><a href="en/index.html" hreflang="en" lang="en">English</a><span>Buenos Aires · Argentina</span></div>
+</header>
+<hr class="doble">
+<p class="antetitulo">Desarrollo a medida para traders y estudios</p>
+<h1>Automatizo tu operatoria en TradingView y cTrader.</h1>
+<p class="meta">Pine Script · bots de cTrader en C# · alertas al broker · Excel y Google Sheets</p>
+<p class="intro">Te entrego el sistema probado en cuenta demo, con instrucciones escritas y la lógica explicada regla por regla, para que sepas qué hace y por qué.</p>
+<p class="acciones"><a class="btn" href="mailto:faroalgosystem@gmail.com?subject=Consulta%20desde%20la%20web%20de%20Faro">Pedir presupuesto</a><a class="btn alt" href="https://www.upwork.com/freelancers/~01bbe5dde77beb7c57" rel="noopener">Ver perfil en Upwork</a></p>
+
+<figure class="libro-fig">
+<figcaption>Ejemplo ilustrativo · así queda registrada una orden automática</figcaption>
+<table class="libro">
+<thead><tr><th>hora NY</th><th>paso</th><th class="end">estado</th></tr></thead>
+<tbody><tr><td class="num t">09:31:02</td><td>Alerta de TradingView<span class="sub">Pine Script v6</span></td><td class="end"><span class="st">enviada</span></td></tr><tr><td class="num t">09:31:03</td><td>Webhook recibido<span class="sub">aviso automático al conector</span></td><td class="end"><span class="st">listo</span></td></tr><tr><td class="num t">09:31:03</td><td>Compra de 1 MNQ en el broker<span class="sub">orden a mercado</span></td><td class="end"><span class="st">ejecutada</span></td></tr><tr><td class="num t">09:31:03</td><td>Stop puesto en el broker<span class="sub">orden GTC, vigente hasta cancelarse</span></td><td class="end"><span class="st">activo</span></td></tr><tr><td class="num t">15:45:00</td><td>Cierre por horario<span class="sub">y cancelación de órdenes pendientes</span></td><td class="end"><span class="st">listo</span></td></tr>
+<tr class="tot"><td colspan="2">Órdenes sin stop</td><td class="num">0</td></tr></tbody>
+</table>
+</figure>
+
+<section id="servicios">
+<div class="sec"><h2>Qué hago</h2><small>4 servicios</small></div>
+<ul class="serv"><li><h3>Indicadores y estrategias en Pine Script</h3><p>Para TradingView, con alertas listas para usar y sin repintado (señales que no cambian después de que cierra la vela).</p><span class="tag">TradingView</span></li><li><h3>Bots para cTrader</h3><p>cBots en C#, desde cero o a partir de tu estrategia de Pine Script, con horario de sesión, feriados de EE.UU. y freno de pérdida diaria.</p><span class="tag">cTrader · C#</span></li><li><h3>Alertas de TradingView al broker</h3><p>Una cadena por webhook (aviso automático de un sistema a otro) con el stop puesto en el broker, cierre por horario y registro de cada orden en una planilla.</p><span class="tag">Webhook · futuros</span></li><li><h3>Conciliación en Excel o Google Sheets</h3><p>Ventas contra cobros, con cada diferencia marcada y explicada. Fórmulas a la vista, sin macros.</p><span class="tag">Excel · Sheets</span></li></ul>
+</section>
+
+<section id="casos">
+<div class="sec"><h2>Casos</h2><small>3 trabajos reales</small></div>
+<article class="case"><div class="ck"><span>Caso 01</span><span>cTrader · C# · publicado en cTrader Store</span></div><h3>cBot de ruptura intradía para el Nasdaq 100</h3><figure><svg viewBox="0 0 520 238" role="img" aria-label="Gráfico: rango de apertura y ruptura dentro del horario de sesión"><rect x="62.4" y="0" width="353.6" height="230" fill="#EBE7DD"/><path d="M0 57.5H520" stroke="#DDD8CC" stroke-width="1"/><path d="M0 115.0H520" stroke="#DDD8CC" stroke-width="1"/><path d="M0 172.5H520" stroke="#DDD8CC" stroke-width="1"/><path d="M62.4 105.80000000000001H520" stroke="#1D1C19" stroke-width="1" stroke-dasharray="5 5"/><path d="M62.4 161.0H244.39999999999998" stroke="#1D1C19" stroke-width="1" stroke-dasharray="5 5"/><polyline points="0.0,142.6 26.0,151.8 52.0,138.0 72.8,147.2 93.6,119.6 114.4,156.4 135.2,133.4 156.0,151.8 176.8,115.0 197.6,142.6 218.4,126.5 239.2,147.2 260.0,119.6" fill="none" stroke="#1D1C19" stroke-width="1.6" stroke-linejoin="round"/><polyline points="260.0,119.6 275.6,92.0 296.4,101.2 317.2,69.0 338.0,78.2 358.8,50.6 379.6,62.1 400.4,41.4 416.0,52.9" fill="none" stroke="#1E5C57" stroke-width="2.2" stroke-linejoin="round"/><polyline points="416.0,52.9 447.2,64.4 478.4,57.5 520.0,71.3" fill="none" stroke="#1D1C19" stroke-opacity=".35" stroke-width="1.6" stroke-linejoin="round"/><circle cx="273.40000000000003" cy="105.80000000000001" r="5.5" fill="#FCFBF8" stroke="#1E5C57" stroke-width="2"/><text x="70.4" y="218" font-size="19" font-weight="400" fill="#6D685D" text-anchor="start">9:30</text><path d="M416.0 0V230" stroke="#1D1C19" stroke-width="1"/><text x="408.0" y="218" font-size="19" font-weight="400" fill="#6D685D" text-anchor="end">15:00 NY · sin posiciones</text><text x="130.0" y="187.0" font-size="19" font-weight="400" fill="#6D685D" text-anchor="start">rango</text><text x="284.40000000000003" y="133.8" font-size="19" font-weight="500" fill="#1E5C57" text-anchor="start">ruptura</text></svg></figure><p>Un bot para NAS100 en gráfico de 1 hora que opera solo de 9:30 a 15:00 de Nueva York y nunca deja posiciones abiertas de noche.</p><ul class="lista"><li>Stop fijo de 0,6% y salidas según ATR (cuánto se mueve el precio en promedio), con stop que se corre a favor.</li><li>Filtro de fuerza de tendencia (ADX) y tamaño calculado según el riesgo elegido.</li><li>Pensado también para cuentas de fondeo.</li></ul><p class="res"><b>Resultado.</b> Aprobado y a la venta en la tienda oficial de cTrader desde el 27/09/2026.</p><p class="nota">Backtest en cTrader, Pepperstone NAS100 1 hora, 01/01/2020 a 26/09/2026, riesgo 1%: 108 operaciones, factor de beneficio 1,98, caída máxima del saldo 3,12%. Resultado hipotético: no asegura resultados futuros.</p></article><article class="case"><div class="ck"><span>Caso 02</span><span>De Pine Script a cTrader · C#</span></div><h3>Estrategia de TradingView pasada a cBot de cTrader</h3><figure><svg viewBox="0 0 520 268" role="img" aria-label="Gráfico: las mismas entradas en TradingView y en cTrader"><text x="0" y="36" font-size="19" font-weight="500" fill="#1D1C19" text-anchor="start">Pine Script · TradingView</text><text x="0" y="130" font-size="19" font-weight="500" fill="#1D1C19" text-anchor="start">cTrader · C#</text><path d="M0 62H520M0 156H520" stroke="#1D1C19" stroke-width="1.1"/><path d="M4.0 156v12" stroke="#1D1C19" stroke-width=".9"/><path d="M4.0 62v12" stroke="#1D1C19" stroke-width=".9"/><path d="M25.3 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M46.7 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M68.0 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M89.3 156v12" stroke="#1D1C19" stroke-width=".9"/><path d="M89.3 62v12" stroke="#1D1C19" stroke-width=".9"/><path d="M110.7 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M132.0 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M153.3 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M174.7 156v12" stroke="#1D1C19" stroke-width=".9"/><path d="M174.7 62v12" stroke="#1D1C19" stroke-width=".9"/><path d="M196.0 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M217.3 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M238.7 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M260.0 156v12" stroke="#1D1C19" stroke-width=".9"/><path d="M260.0 62v12" stroke="#1D1C19" stroke-width=".9"/><path d="M281.3 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M302.7 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M324.0 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M345.3 156v12" stroke="#1D1C19" stroke-width=".9"/><path d="M345.3 62v12" stroke="#1D1C19" stroke-width=".9"/><path d="M366.7 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M388.0 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M409.3 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M430.7 156v12" stroke="#1D1C19" stroke-width=".9"/><path d="M430.7 62v12" stroke="#1D1C19" stroke-width=".9"/><path d="M452.0 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M473.3 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M494.7 156v6" stroke="#1D1C19" stroke-width=".9"/><path d="M516.0 156v12" stroke="#1D1C19" stroke-width=".9"/><path d="M516.0 62v12" stroke="#1D1C19" stroke-width=".9"/><path d="M57.2 71V147" stroke="#1E5C57" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="57.2" cy="62" r="5.5" fill="#FCFBF8" stroke="#1E5C57" stroke-width="2"/><circle cx="57.2" cy="156" r="5.5" fill="#FCFBF8" stroke="#1E5C57" stroke-width="2"/><path d="M156.0 71V147" stroke="#1E5C57" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="156.0" cy="62" r="5.5" fill="#FCFBF8" stroke="#1E5C57" stroke-width="2"/><circle cx="156.0" cy="156" r="5.5" fill="#FCFBF8" stroke="#1E5C57" stroke-width="2"/><path d="M244.4 71V147" stroke="#1E5C57" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="244.4" cy="62" r="5.5" fill="#FCFBF8" stroke="#1E5C57" stroke-width="2"/><circle cx="244.4" cy="156" r="5.5" fill="#FCFBF8" stroke="#1E5C57" stroke-width="2"/><path d="M369.2 71V147" stroke="#1E5C57" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="369.2" cy="62" r="5.5" fill="#FCFBF8" stroke="#1E5C57" stroke-width="2"/><circle cx="369.2" cy="156" r="5.5" fill="#FCFBF8" stroke="#1E5C57" stroke-width="2"/><path d="M457.6 71V147" stroke="#1E5C57" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="457.6" cy="62" r="5.5" fill="#FCFBF8" stroke="#1E5C57" stroke-width="2"/><circle cx="457.6" cy="156" r="5.5" fill="#FCFBF8" stroke="#1E5C57" stroke-width="2"/><text x="0" y="216" font-size="18" font-weight="500" fill="#1E5C57" text-anchor="start">misma entrada, mismo horario de Nueva York</text><text x="0" y="246" font-size="18" font-weight="400" fill="#6D685D" text-anchor="start">velas de 1 h armadas desde 15 min</text></svg></figure><p>Una cartera intradía del Nasdaq escrita en Pine Script, que tenía que correr de forma nativa en cTrader sin depender de alertas.</p><ul class="lista"><li>Varias estrategias en un solo bot: la primera que dispara cancela las órdenes de las otras.</li><li>Resolví las diferencias entre plataformas: el ADX de otra temporalidad lo calculo a mano y las velas de 1 hora las armo desde velas de 15 minutos.</li><li>Horario de Nueva York con cambio de horario de verano, feriados y días de cierre temprano.</li></ul><p class="res"><b>Resultado.</b> Compila y corre en el simulador de cTrader con datos de Pepperstone.</p></article><article class="case"><div class="ck"><span>Caso 03</span><span>Pine Script · webhook · futuros micro</span></div><h3>Alertas de TradingView a órdenes en el broker</h3><figure><div class="chain"><div><b>TradingView</b><span>Pine Script v6</span></div><div><b>Webhook</b><span>aviso automático</span></div><div><b>Conector</b><span>CrossTrade</span></div><div class="last"><b>Broker</b><span>Tradovate</span></div></div></figure><p>Estrategias de futuros micro (MNQ y MYM) que tenían que ejecutarse solas, con el stop puesto en el broker y no solo en el gráfico.</p><ul class="lista"><li>Cada entrada viaja con su stop, que queda en el broker como orden GTC.</li><li>Cada salida también cancela las órdenes pendientes, para que no queden órdenes colgadas.</li><li>Salida antes de datos fuertes (NFP, CPI y FOMC) y registro de cada orden en una planilla de Google.</li></ul><p class="res"><b>Resultado.</b> Funciona de forma automática en mi propia cuenta de futuros desde octubre de 2026.</p></article>
+</section>
+
+<section id="proceso">
+<div class="sec"><h2>Cómo trabajo</h2><small>por escrito, de punta a punta</small></div>
+<ol class="pasos"><li><h3>Me contás la idea</h3><p>Las reglas, el mercado y el horario, o tu script si ya lo tenés.</p></li><li><h3>Te paso un precio fijo</h3><p>Por escrito, dividido en hitos y con fecha de entrega.</p></li><li><h3>Lo construyo y lo pruebo</h3><p>En cuenta demo, antes de entregarlo.</p></li><li><h3>Te lo entrego</h3><p>Con instrucciones escritas para instalarlo y usarlo.</p></li></ol>
+<p class="nota-larga">Todo se acuerda por escrito, en español o en inglés, así cada decisión queda registrada. El contrato y los pagos van por Upwork, que protege a las dos partes.</p>
+</section>
+
+<section id="preguntas">
+<div class="sec"><h2>Preguntas</h2><small>antes de escribirme</small></div>
+<div class="faq"><details><summary>¿Cuánto cuesta?</summary><p>Depende de las reglas y de las plataformas. Antes de empezar te paso un precio fijo por escrito.</p></details><details><summary>¿En qué formato recibo el trabajo?</summary><p>El código fuente o, en cTrader, un archivo .algo protegido. Lo definimos en el presupuesto.</p></details><details><summary>¿Sirve para cuentas de fondeo?</summary><p>Puedo programar las reglas de tu cuenta: horario, pérdida diaria máxima, una posición por vez. Cumplirlas sigue siendo responsabilidad de quien opera la cuenta.</p></details><details><summary>¿Garantizás que la estrategia gane?</summary><p>No. Programo y pruebo tus reglas; el resultado depende del mercado. Un backtest es un resultado hipotético.</p></details></div>
+</section>
+
+<section id="quien">
+<div class="sec"><h2>Quién está detrás</h2></div>
+<div class="who"><img src="img/lucas.jpg" width="240" height="240" alt="Lucas" loading="lazy"><div><p>Soy Lucas, desarrollador independiente en Buenos Aires. Opero mis propias estrategias automatizadas, así que conozco los problemas reales: datos con demora, órdenes que quedan colgadas, cambios de horario y feriados.</p><p class="nota">Lo que no hago: no prometo ganancias, no vendo señales y no administro dinero de terceros.</p></div></div>
+</section>
+
+<section id="contacto">
+<div class="sec"><h2>Contacto</h2></div>
+<p class="intro">Contame qué querés automatizar y te respondo por escrito.</p>
+<table class="libro contacto"><tbody>
+<tr><td>Correo</td><td class="end"><a href="mailto:faroalgosystem@gmail.com?subject=Consulta%20desde%20la%20web%20de%20Faro">faroalgosystem@gmail.com</a></td></tr>
+<tr><td>Upwork</td><td class="end"><a href="https://www.upwork.com/freelancers/~01bbe5dde77beb7c57" rel="noopener">Perfil de Faro Algo Systems</a></td></tr>
+</tbody></table>
+<p class="acciones"><a class="btn" href="mailto:faroalgosystem@gmail.com?subject=Consulta%20desde%20la%20web%20de%20Faro">Pedir presupuesto</a></p>
+</section>
+
+<footer>
+<p><b>Faro Algo Systems · Automatización y datos · Buenos Aires, Argentina</b></p>
+<p>Operar futuros, CFD y divisas implica riesgo de pérdida. Nada en este sitio es asesoramiento financiero. Los backtests son resultados hipotéticos.</p>
+<p>TradingView y Pine Script son marcas de TradingView, Inc. cTrader es marca de Spotware Systems Ltd. Faro Algo Systems no está afiliado a ellas. © 2026</p>
+</footer>
+</main>
+</body>
+</html>
