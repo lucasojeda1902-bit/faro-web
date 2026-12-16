@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conciliación de Mercado Pago · Faro Algo Systems</title>
+<meta name="claude:search" content="Página de Faro Algo Systems para comercios argentinos: cruza las ventas contra lo cobrado en Mercado Pago y marca diferencias, faltantes, duplicados, comisiones y retenciones. Incluye un ejemplo con datos inventados, la forma de trabajo, precios en pesos y contacto por correo. Estilo de informe de estudio: papel claro, serif y un acento verde petróleo.">
+<meta name="description" content="Conciliación de ventas contra Mercado Pago para comercios: diferencias, cobros que faltan, duplicados, comisiones y retenciones, en una planilla. Sin abono, sin cambiar de sistema y sin acceso a tu cuenta.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FCFBF8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Conciliación de Mercado Pago · Faro Algo Systems">
+<meta property="og:description" content="Conciliación de ventas contra Mercado Pago para comercios: diferencias, cobros que faltan, duplicados, comisiones y retenciones, en una planilla. Sin abono, sin cambiar de sistema y sin acceso a tu cuenta.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20fill%3D%22%23FCFBF8%22/%3E%3Cpath%20d%3D%22M20.5%2017.5%206%2014M20.5%2017.5%206%2021M27.5%2017.5%2042%2014M27.5%2017.5%2042%2021%22%20stroke%3D%22%231E5C57%22%20stroke-width%3D%221.1%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M24%207v2.6M19.6%2014%2024%209.6%2028.4%2014M20.6%2014h6.8v7h-6.8zM24%2014v7M18.4%2021h11.2M20%2021%2018%2041M28%2021l2%2020M19.3%2028h9.4M18.65%2034.5h10.7M22.5%2041v-3.2a1.5%201.5%200%200%201%203%200V41M12%2041h24M14%2044.6c2.2-1%204-1%206%200s3.8%201%206%200%204-1%206%200%202.4.6%202.8.4%22%20stroke%3D%22%231D1C19%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--mesa:#efede6;--papel:#fcfbf8;--tinta:#1d1c19;--gris:#6d685d;--filete:#ddd8cc;--fino:#ebe7dd;--pet:#1e5c57}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--mesa);color:var(--tinta);font:16.5px/1.6 "IBM Plex Sans",Arial,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.hoja{display:block;max-width:880px;margin:0 auto;background:var(--papel);min-height:100vh;padding:26px clamp(20px,6vw,72px) 0}
+@media(min-width:900px){.hoja{margin:32px auto;min-height:0;box-shadow:0 1px 3px rgb(0 0 0/.06),0 14px 44px rgb(0 0 0/.07)}}
+h1,h2,h3{font-family:Newsreader,Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.012em;margin:0}
+p{margin:0}
+a{color:inherit;text-decoration-color:var(--filete);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--tinta)}
+:focus-visible{outline:2px solid var(--pet);outline-offset:3px}
+.num{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;text-align:end}
+
+.membrete{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .ico{width:46px;height:46px;flex:none}
+.logo b{display:block;font:600 21px/1.1 Newsreader,Georgia,serif;letter-spacing:-.01em}
+.logo small{display:block;font-size:13px;color:var(--gris);margin-top:2px}
+.dato{display:flex;flex-direction:column;align-items:flex-end;font-size:13px;color:var(--gris);line-height:1.5;text-align:end}
+.dato a{color:var(--tinta);padding:6px 0}
+@media(max-width:480px){.dato span{display:none}.logo .ico{width:40px;height:40px}.logo b{font-size:19px}}
+.doble{border:0;border-top:1px solid var(--tinta);border-bottom:1px solid var(--tinta);height:4px;margin:18px 0 34px}
+
+.antetitulo{font-size:13.5px;color:var(--gris)}
+h1{font-size:clamp(34px,8.6vw,50px);line-height:1.04;margin:8px 0 12px;max-width:16ch}
+.meta{font-size:15px;color:var(--gris)}
+.intro{margin-top:18px;max-width:58ch;font-size:17px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--tinta);color:var(--papel);text-decoration:none;font-weight:500;font-size:15.5px;border:1px solid var(--tinta)}
+.btn:hover{background:#000}
+.btn.alt{background:transparent;color:var(--tinta)}
+.btn.alt:hover{background:var(--fino)}
+
+figure{margin:0}
+.libro-fig{margin-top:44px;padding-top:14px;border-top:1px solid var(--tinta)}
+.libro-fig figcaption{font-size:13px;color:var(--gris);margin-bottom:6px}
+table.libro{width:100%;border-collapse:collapse;font-size:15px}
+.libro th{font-weight:400;font-size:12.5px;color:var(--gris);text-align:start;padding:8px 12px 6px 0;border-bottom:1px solid var(--filete)}
+.libro td{padding:11px 12px 11px 0;border-bottom:1px solid var(--fino);vertical-align:baseline}
+.libro td:last-child,.libro th:last-child{padding-inline-end:0}
+.libro .end{text-align:end}
+.libro .t{text-align:start;color:var(--gris);font-size:14px;width:5.6em}
+.libro .sub{display:block;font-size:13px;color:var(--gris);margin-top:1px}
+.libro tr.tot td{border-top:1px solid var(--tinta);border-bottom:3px double var(--tinta);padding:14px 0 12px;font-family:Newsreader,Georgia,serif;font-size:20px}
+.libro tr.tot .num{font-size:26px;font-weight:600;color:var(--pet)}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-variant-caps:all-small-caps;letter-spacing:.04em;font-weight:500;white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pet);flex:none}
+
+section{margin-top:64px;scroll-margin-top:16px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--tinta);padding-bottom:9px;margin-bottom:6px}
+h2{font-size:clamp(24px,5vw,28px);line-height:1.15}
+.sec small{font-size:13px;color:var(--gris);text-align:end}
+
+.serv{list-style:none;margin:0;padding:0}
+.serv li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;padding:20px 0 18px;border-bottom:1px solid var(--fino)}
+.serv h3{font-size:20.5px;line-height:1.2}
+.serv p{grid-column:1;margin-top:6px;color:var(--tinta);max-width:56ch}
+.serv .tag{grid-column:2;grid-row:1;font-size:13px;color:var(--gris);white-space:nowrap;padding-top:4px}
+@media(max-width:560px){.serv li{grid-template-columns:minmax(0,1fr)}.serv .tag{grid-column:1;grid-row:auto;padding-top:8px}}
+
+.case{padding:28px 0 30px;border-bottom:1px solid var(--fino)}
+.case:last-child{border-bottom:0}
+.ck{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:13px;color:var(--gris)}
+.ck span:first-child{color:var(--tinta);font-weight:500}
+.case h3{font-size:clamp(23px,5.2vw,28px);line-height:1.12;margin:6px 0 18px;max-width:22ch}
+.case figure{margin:0 0 20px}
+.case svg{display:block;width:100%;height:auto;font-family:"IBM Plex Sans",Arial,sans-serif}
+.case>p{max-width:60ch}
+.lista{margin:12px 0 0;padding-inline-start:1.15em}
+.lista li{margin:7px 0;padding-inline-start:4px}
+.lista li::marker{color:var(--gris)}
+.res{margin-top:16px;padding-top:12px;border-top:1px solid var(--filete)}
+.res b{font-weight:600;color:var(--pet)}
+.nota{font-size:13px;color:var(--gris);margin-top:10px;max-width:68ch}
+
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative}
+.chain div{position:relative;border:1px solid var(--tinta);padding:14px 14px 12px;background:var(--papel)}
+.chain div.last{border-color:var(--pet);box-shadow:inset 0 0 0 1px var(--pet)}
+.chain b{display:block;font:500 19px/1.2 Newsreader,Georgia,serif}
+.chain span{display:block;font-size:13px;color:var(--gris);margin-top:4px}
+.chain div:not(:last-child)::after{content:"";position:absolute;top:50%;right:-17px;width:12px;border-top:1px solid var(--tinta)}
+.chain div:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 4px);right:-17px;width:7px;height:7px;border-top:1px solid var(--tinta);border-right:1px solid var(--tinta);transform:rotate(45deg)}
+@media(max-width:620px){.chain{grid-template-columns:minmax(0,1fr);gap:18px}
+.chain div:not(:last-child)::after{top:auto;bottom:-15px;right:auto;left:22px;width:0;height:12px;border-top:0;border-left:1px solid var(--tinta)}
+.chain div:not(:last-child)::before{top:auto;bottom:-15px;right:auto;left:19px;transform:rotate(135deg)}}
+
+.pasos{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.pasos li{counter-increment:p;padding:18px 0 16px;border-bottom:1px solid var(--fino);display:grid;grid-template-columns:2.2em minmax(0,1fr);column-gap:4px}
+.pasos li::before{content:counter(p);grid-row:span 2;font:500 26px/1 Newsreader,Georgia,serif;color:var(--gris);padding-top:2px}
+.pasos h3{font-size:19.5px;line-height:1.2}
+.pasos p{margin-top:4px;font-size:15.5px}
+@media(max-width:620px){.pasos{grid-template-columns:minmax(0,1fr)}}
+.nota-larga{margin-top:18px;font-size:15px;color:var(--gris);max-width:64ch}
+
+.faq details{border-bottom:1px solid var(--fino)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 28px 14px 0;position:relative;font:500 19px/1.3 Newsreader,Georgia,serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:4px;top:23px;width:8px;height:8px;border-right:1px solid var(--tinta);border-bottom:1px solid var(--tinta);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);top:27px}
+.faq details p{padding:0 0 16px;max-width:62ch}
+
+.who{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:start;margin-top:20px}
+.who img{width:150px;height:150px;object-fit:cover;filter:grayscale(1) contrast(1.02);display:block}
+.who p{max-width:58ch}
+@media(max-width:520px){.who{grid-template-columns:96px minmax(0,1fr);gap:16px}.who img{width:96px;height:96px}}
+
+.contacto{margin-top:18px}
+.contacto td:first-child{color:var(--gris);font-size:14px}
+.contacto a{overflow-wrap:anywhere}
+
+footer{margin-top:72px;border-top:1px solid var(--tinta);padding:16px 0 40px;font-size:13px;color:var(--gris)}
+footer p+p{margin-top:6px}
+footer b{color:var(--tinta);font-weight:500}
+@media print{body{background:#fff}.hoja{box-shadow:none;margin:0;max-width:none}}
+
+.dif-list{list-style:none;margin:0;padding:0}
+.dif-list li{display:grid;grid-template-columns:9.5em minmax(0,1fr);column-gap:20px;padding:16px 0 14px;border-bottom:1px solid var(--fino)}
+.dif-list h3{font-size:19.5px;line-height:1.25}
+.dif-list p{max-width:56ch}
+@media(max-width:560px){.dif-list li{grid-template-columns:minmax(0,1fr)}.dif-list p{margin-top:4px}}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:28px;border-top:1px solid var(--filete)}
+.tres div{padding:12px 0 2px}
+.tres b{display:block;font:500 18px/1.25 Newsreader,Georgia,serif}
+.tres span{display:block;font-size:14px;color:var(--gris);margin-top:2px}
+@media(max-width:620px){.tres{grid-template-columns:minmax(0,1fr)}.tres div{border-bottom:1px solid var(--fino);padding:10px 0}}
+.ok::before{background:#1E5C57}.dif::before{background:#A2700F}.pos::before{background:#4D5F86}.falta::before{background:#8A2C2C}.gris::before{background:#8B877D}
+.st.ok{color:#1E5C57}.st.dif{color:#A2700F}.st.pos{color:#4D5F86}.st.falta{color:#8A2C2C}.st.gris{color:#6D685D}
+.frase{font-size:18px;margin:18px 0 6px;max-width:58ch}
+.frase strong{color:var(--pet);font-weight:600}
+.libro tr.final td{border-top:1px solid var(--tinta);border-bottom:3px double var(--tinta);padding:14px 0 12px;font:500 19px Newsreader,Georgia,serif}
+.libro tr.final .num{font-size:22px;font-weight:600;color:var(--pet)}
+h3.sub{font-size:20px;margin:30px 0 4px}
+@media(max-width:600px){
+ .stack thead{display:none}
+ .stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--fino)}
+ .stack td{display:flow-root;border:0;padding:2px 0 2px 6.4em;text-align:start}
+ .stack td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.4em;color:var(--gris);font-size:12.5px;padding-top:2px}
+ .stack td.num{text-align:start}
+}
+.precio td:first-child{font:500 19px/1.3 Newsreader,Georgia,serif}
+.precio .num{font:600 22px/1.2 Newsreader,Georgia,serif}
+.precio .sub{font-family:"IBM Plex Sans",Arial,sans-serif;font-weight:400}
+@media(max-width:480px){.libro tr.tot .num{font-size:20px}.libro tr.tot td{font-size:18px}.libro .st{white-space:normal;align-items:baseline}.libro .st::before{transform:translateY(-1px)}.precio .num,.libro tr.final .num{font-size:19px}}
+.borrador{background:var(--fino);font-size:13px;color:var(--gris);padding:8px 12px;margin:0 0 18px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Conciliación de Mercado Pago", "provider": {"@type": "ProfessionalService", "name": "Faro Algo Systems", "email": "faroalgosystem@gmail.com"}, "areaServed": "AR", "description": "Conciliación de ventas contra Mercado Pago para comercios: diferencias, cobros que faltan, duplicados, comisiones y retenciones, en una planilla. Sin abono, sin cambiar de sistema y sin acceso a tu cuenta.", "offers": [{"@type": "Offer", "name": "Primer cierre", "price": "79000", "priceCurrency": "ARS"}, {"@type": "Offer", "name": "Cada mes siguiente", "price": "49000", "priceCurrency": "ARS"}]}</script>
+</head>
+<body>
+<main class="hoja">
+<header class="membrete">
+  <a class="logo" href="../index.html" aria-label="Faro Algo Systems, inicio"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M20.5 17.5 6 14M20.5 17.5 6 21M27.5 17.5 42 14M27.5 17.5 42 21" stroke="#1E5C57" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M24 7v2.6M19.6 14 24 9.6 28.4 14M20.6 14h6.8v7h-6.8zM24 14v7M18.4 21h11.2M20 21 18 41M28 21l2 20M19.3 28h9.4M18.65 34.5h10.7M22.5 41v-3.2a1.5 1.5 0 0 1 3 0V41M12 41h24M14 44.6c2.2-1 4-1 6 0s3.8 1 6 0 4-1 6 0 2.4.6 2.8.4" stroke="#1D1C19" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Faro Algo Systems</b><small>Automatización y datos</small></span></a>
+  <div class="dato"><a href="../index.html">Inicio</a><span>Buenos Aires · Argentina</span></div>
+</header>
+<hr class="doble">
+<p class="antetitulo">Para comercios que cobran con Mercado Pago</p>
+<h1>Cruzo tus ventas contra lo que cobró Mercado Pago.</h1>
+<p class="meta">Diferencias · faltantes · duplicados · comisiones · retenciones</p>
+<p class="intro">Me mandás el reporte de Mercado Pago y el listado de ventas del mes. Te devuelvo una planilla con cada venta marcada: si se cobró lo que correspondía, qué falta, qué está repetido y cuánto se fue en comisiones y retenciones.</p>
+<div class="tres">
+<div><b>Sin abono</b><span>Pagás por mes conciliado.</span></div>
+<div><b>Sin cambiar de sistema</b><span>Uso los archivos que ya bajás.</span></div>
+<div><b>Sin acceso a tu cuenta</b><span>No te pido claves.</span></div>
+</div>
+<p class="acciones"><a class="btn" href="mailto:faroalgosystem@gmail.com?subject=Conciliaci%C3%B3n%20de%20Mercado%20Pago">Pedir presupuesto por correo</a><a class="btn alt" href="#ejemplo">Ver un ejemplo</a></p>
+
+<figure class="libro-fig">
+<figcaption>Ejemplo con datos inventados · así queda el resumen de un mes</figcaption>
+<table class="libro">
+<thead><tr><th>estado de tus ventas</th><th class="end">ventas</th><th class="end">monto</th></tr></thead>
+<tbody><tr><td><span class="st ok">Conciliado</span></td><td class="num">30</td><td class="num">$ 517.060,50</td></tr><tr><td><span class="st dif">Con diferencia</span></td><td class="num">1</td><td class="num">$ 15.000,00</td></tr><tr><td><span class="st pos">A confirmar</span></td><td class="num">1</td><td class="num">$ 8.990,00</td></tr><tr><td><span class="st falta">Falta en Mercado Pago</span></td><td class="num">2</td><td class="num">$ 29.800,00</td></tr><tr><td><span class="st gris">Duplicado</span></td><td class="num">1</td><td class="num">$ 16.250,00</td></tr><tr><td><span class="st gris">Otro medio de pago</span></td><td class="num">2</td><td class="num">$ 47.200,00</td></tr>
+<tr class="tot"><td>Total del mes</td><td class="num">37</td><td class="num">$ 634.300,50</td></tr></tbody>
+</table>
+</figure>
+
+<section id="que-es">
+<div class="sec"><h2>Qué reviso</h2><small>5 controles</small></div>
+<ul class="dif-list"><li><h3>Diferencias</h3><p>La venta dice un monto y Mercado Pago cobró otro. Te marco cuál y por cuánto.</p></li><li><h3>Faltantes</h3><p>Ventas que no aparecen cobradas, y cobros que no tienen una venta cargada en tu sistema.</p></li><li><h3>Duplicados</h3><p>Ventas o cobros que figuran dos veces y te inflan el total.</p></li><li><h3>Comisiones</h3><p>Lo que se quedó Mercado Pago por cada venta, por las cuotas sin interés y por los envíos.</p></li><li><h3>Retenciones</h3><p>Los impuestos que Mercado Pago descuenta antes de acreditarte, como Ingresos Brutos, separados del resto.</p></li></ul>
+</section>
+
+<section id="ejemplo">
+<div class="sec"><h2>Un ejemplo</h2><small>comercio inventado · 02/11 al 17/11</small></div>
+<p class="frase">De 34 ventas cobradas por Mercado Pago, <strong>30 quedaron conciliadas solas</strong>. Quedan 6 casos para mirar, y ya vienen señalados.</p>
+<h3 class="sub">Los casos para revisar</h3>
+<p class="nota" style="margin-top:0">En vez de recorrer 37 renglones, se miran estos. Los duplicados ya se descontaron.</p>
+<table class="libro stack" style="margin-top:8px">
+<thead><tr><th>estado</th><th>lado</th><th>fecha</th><th>comprobante</th><th class=end>monto</th><th>qué pasa</th></tr></thead>
+<tbody><tr><td data-l="estado"><span class="st dif">Con diferencia</span></td><td data-l="lado">Venta</td><td data-l="fecha" class="num" style="text-align:start">12/11</td><td data-l="comprobante">FC B 0004-00001221</td><td data-l="monto" class="num">$ 15.000,00</td><td data-l="qué pasa">La venta dice $ 15.000 y Mercado Pago cobró $ 14.500.</td></tr><tr><td data-l="estado"><span class="st falta">Falta en Mercado Pago</span></td><td data-l="lado">Venta</td><td data-l="fecha" class="num" style="text-align:start">13/11</td><td data-l="comprobante">FC B 0004-00001225</td><td data-l="monto" class="num">$ 9.300,00</td><td data-l="qué pasa">No aparece el cobro en el reporte.</td></tr><tr><td data-l="estado"><span class="st falta">Falta en Mercado Pago</span></td><td data-l="lado">Venta</td><td data-l="fecha" class="num" style="text-align:start">14/11</td><td data-l="comprobante">FC B 0004-00001226</td><td data-l="monto" class="num">$ 20.500,00</td><td data-l="qué pasa">No aparece el cobro en el reporte.</td></tr><tr><td data-l="estado"><span class="st pos">A confirmar</span></td><td data-l="lado">Venta</td><td data-l="fecha" class="num" style="text-align:start">16/11</td><td data-l="comprobante">FC B 0004-00001227</td><td data-l="monto" class="num">$ 8.990,00</td><td data-l="qué pasa">Sin número de operación; hay un solo cobro del mismo monto al día siguiente.</td></tr><tr><td data-l="estado"><span class="st falta">Falta en ventas</span></td><td data-l="lado">Mercado Pago</td><td data-l="fecha" class="num" style="text-align:start">14/11</td><td data-l="comprobante">Operación 132547881818</td><td data-l="monto" class="num">$ 7.700,00</td><td data-l="qué pasa">Cobro sin venta cargada en el sistema.</td></tr><tr><td data-l="estado"><span class="st falta">Falta en ventas</span></td><td data-l="lado">Mercado Pago</td><td data-l="fecha" class="num" style="text-align:start">15/11</td><td data-l="comprobante">Operación 132547881907</td><td data-l="monto" class="num">$ 12.350,00</td><td data-l="qué pasa">Cobro sin venta cargada en el sistema.</td></tr><tr><td data-l="estado"><span class="st gris">Duplicado</span></td><td data-l="lado">Venta</td><td data-l="fecha" class="num" style="text-align:start">13/11</td><td data-l="comprobante">FC B 0004-00001224</td><td data-l="monto" class="num">$ 16.250,00</td><td data-l="qué pasa">Estaba cargada dos veces; se cuenta una sola.</td></tr><tr><td data-l="estado"><span class="st gris">Duplicado</span></td><td data-l="lado">Mercado Pago</td><td data-l="fecha" class="num" style="text-align:start">13/11</td><td data-l="comprobante">Operación 132547881680</td><td data-l="monto" class="num">$ 11.800,00</td><td data-l="qué pasa">Estaba pegado dos veces; se cuenta uno solo.</td></tr></tbody>
+</table>
+<h3 class="sub">De lo cobrado a lo acreditado</h3>
+<table class="libro">
+<thead><tr><th>concepto</th><th class="end">monto</th></tr></thead>
+<tbody><tr><td>Cobrado bruto</td><td class="num">$ 587.401,30</td></tr><tr><td>Devoluciones y contracargos</td><td class="num">−$ 26.800,00</td></tr><tr><td>Comisión de Mercado Pago</td><td class="num">−$ 29.767,94</td></tr><tr><td>Comisión por cuotas sin interés</td><td class="num">−$ 4.760,00</td></tr><tr><td>Costo de envío</td><td class="num">−$ 13.500,00</td></tr><tr><td>Retenciones de Ingresos Brutos</td><td class="num">−$ 8.811,02</td></tr>
+<tr class="final"><td>Neto que debería acreditarse</td><td class="num">$ 503.762,34</td></tr></tbody>
+</table>
+<p class="nota">En el ejemplo, Mercado Pago acreditó $ 503.762,34: la diferencia de control da $ 0,00. Si no diera cero, la planilla muestra dónde está el faltante.</p>
+</section>
+
+<section id="como">
+<div class="sec"><h2>Cómo trabajo</h2><small>todo por correo</small></div>
+<ol class="pasos"><li><h3>Me escribís</h3><p>Me contás el rubro y cuántas ventas por mes cobrás con Mercado Pago. Te respondo con el presupuesto.</p></li><li><h3>Me mandás dos archivos</h3><p>El reporte de dinero liberado de Mercado Pago y el listado de ventas de tu sistema, los dos en Excel o CSV. Te explico cómo bajarlos.</p></li><li><h3>Cruzo todo</h3><p>Por número de operación, después por comprobante, y si no hay ninguno, por monto y fecha.</p></li><li><h3>Te entrego la planilla</h3><p>Un resumen arriba, cada caso marcado y explicado, y la cuenta de lo cobrado a lo acreditado. En Excel o Google Sheets, con las fórmulas a la vista.</p></li></ol>
+</section>
+
+<section id="precio">
+<div class="sec"><h2>Precio</h2><small>en pesos, precio cerrado</small></div>
+<table class="libro precio"><tbody>
+<tr><td>Primer cierre<span class="sub">El primer mes, con la planilla armada para tus archivos.</span></td><td class="num">ARS 79.000</td></tr>
+<tr><td>Cada mes siguiente<span class="sub">Si querés que siga conciliando mes a mes.</span></td><td class="num">ARS 49.000</td></tr>
+</tbody></table>
+<p class="nota">Hasta 2.000 cobros de Mercado Pago por mes. Sin abono: cada mes lo pedís si lo necesitás.</p>
+</section>
+
+<section id="preguntas">
+<div class="sec"><h2>Preguntas</h2><small>antes de escribir</small></div>
+<div class="faq"><details><summary>¿Tengo que cambiar de sistema?</summary><p>No. Uso los archivos que ya bajás de Mercado Pago y de tu sistema de ventas, sea cual sea, mientras tenga fecha, monto y número de comprobante.</p></details><details><summary>¿Me vas a pedir la clave de Mercado Pago?</summary><p>No. No entro a tu cuenta de Mercado Pago ni a ARCA. Trabajo solo con los archivos que me mandás.</p></details><details><summary>¿Reemplaza a mi contador?</summary><p>No. Le llega el trabajo ordenado y con cada diferencia explicada, para que lo revise más rápido.</p></details><details><summary>¿Y si tengo muchas ventas?</summary><p>El precio cubre hasta 2.000 cobros de Mercado Pago por mes. Si tenés más, te lo cotizo aparte antes de empezar.</p></details></div>
+</section>
+
+<section id="contacto">
+<div class="sec"><h2>Contacto</h2></div>
+<p class="intro">Escribime con el rubro de tu comercio y cuántas ventas por mes cobrás con Mercado Pago. Te respondo con el presupuesto.</p>
+<table class="libro contacto"><tbody>
+<tr><td>Correo</td><td class="end"><a href="mailto:faroalgosystem@gmail.com?subject=Conciliaci%C3%B3n%20de%20Mercado%20Pago">faroalgosystem@gmail.com</a></td></tr>
+</tbody></table>
+<p class="acciones"><a class="btn" href="mailto:faroalgosystem@gmail.com?subject=Conciliaci%C3%B3n%20de%20Mercado%20Pago">Pedir presupuesto por correo</a></p>
+</section>
+
+<footer>
+<p><b>Faro Algo Systems · Buenos Aires</b></p>
+<p>El ejemplo usa datos inventados. Mercado Pago es una marca de sus dueños; Faro Algo Systems no tiene relación con Mercado Pago.</p>
+<p>Faro Algo Systems © 2026</p>
+</footer>
+</main>
+</body>
+</html>
